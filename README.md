@@ -17,19 +17,31 @@ COD10K/
 └── tokens/ # This folder will be created in Step 2
 ```
 # 2. Extract DINO Tokens
-Before training the model, you need to extract DINO token features from the images.
 
-Clone the Tokencut project
+Run this step once for each training and evaluation dataset. From the **SAPNet repository root**, clone [TokenCut](https://github.com/YangtaoWANG95/TokenCut) and copy [extract_dino_tokens.py](./extract_dino_tokens.py) into its root directory.
+
 ```bash
-git clone https://github.com/YangtaoWANG95/TokenCut
+git clone https://github.com/YangtaoWANG95/TokenCut.git
+cp extract_dino_tokens.py TokenCut/
 ```
 
-Then, copy our provided extract_dino_tokens.py into this directory.
+For example, replace `/data/COD10K` with the path to your dataset and run the following commands from the same SAPNet directory.
 
-Run the following script to extract the features:
 ```bash
-python extract_dino_tokens.py --input_dir <path_to_dataset> --output_dir <path_to_save_features>
+DATASET=/data/COD10K
+python TokenCut/extract_dino_tokens.py \
+    --input_dir "$DATASET/images" \
+    --output_dir "$DATASET/tokens"
 ```
+
+- `--input_dir` accepts either the image directory or the dataset root containing `images/`.
+- `--output_dir` should point to the dataset's `tokens/` directory. The script creates it if needed.
+- `--device` defaults to CUDA when available and CPU otherwise. Use `--device cpu` to force CPU inference.
+
+The script downloads the pretrained DINO ViT-S/8 weights on the first run if they are not already cached. It resizes each image to 320 × 320 and extracts L2-normalized patch keys from the last three transformer blocks, excluding the CLS token.
+
+For example, `images/001.jpg` produces `tokens/001.npy`, a `float32` array of shape `(3, 1600, 384)` (layers, patches, channels). Stage 1 uses the last layer, and Stage 2 uses all three layers.
+
 # 3. Training the Model
 After dataset preparation and token extraction, start training with:
 
