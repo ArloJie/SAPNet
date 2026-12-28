@@ -5,7 +5,7 @@ Self-Anchored Progressive Framework with Noise Mitigation for Unsupervised Camou
 </p>
 
 # Usage
-This code was implemented with Python 3.9, PyTorch 2.4.1 and CUDA 12.4 on an NVIDIA GeForce GTX 3090.
+This code was implemented with Python 3.9, PyTorch 2.4.1 and CUDA 12.4 on an NVIDIA GeForce RTX 3090.
 # 1. Dataset Preparation
 To train and evaluate the model, you need to download publicly available [datasets](https://drive.google.com/file/d/18b3YG-HTW3da1_NLxyE2dL5LUS1nmc6Y/view?usp=sharing).
 
